@@ -15,7 +15,7 @@
  */
 
 /* Basic: a friendly shop. Mint and teal, rounded cards, coral for the one thing to press. */
-:root { /* A garden market: leaf green, butter, coral and sky. */ --ink: #10261c; --muted: #44594c; --teal: #17803f; --teal-d: #0f5f2e; --mint: #dff3d9; --bg: #f5faf1; --line: #c8dec1; --coral: #d4452a; --coral-d: #b9371f; --butter: #ffe27a; --sky: #d6ecfb; --warn: #7a4a00; --surface: #fff; --accent: var(--teal); --accent-ink: #fff; --accent-l: var(--mint); --r: 12px; --splash-bg: #ffe27a; --splash-fg: #10261c; --splash-a: #17803f; --splash-b: #d4452a; --bad: #8f1d1d; font-family: "Figtree Variable", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+:root { /* A garden market: leaf green, butter, coral and sky. */ --ink: #10261c; --muted: #44594c; --teal: #17803f; --teal-d: #0f5f2e; --mint: #dff3d9; --bg: #f5faf1; --line: #c8dec1; --coral: #c63c22; --coral-d: #b9371f; --butter: #ffe27a; --sky: #d6ecfb; --warn: #7a4a00; --surface: #fff; --accent: var(--teal); --accent-ink: #fff; --accent-l: var(--mint); --r: 12px; --splash-bg: #ffe27a; --splash-fg: #10261c; --splash-a: #17803f; --splash-b: #c63c22; --bad: #8f1d1d; font-family: "Figtree Variable", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 * { box-sizing: border-box; }
 @media (min-width: 1800px) { html { font-size: 112.5%; } }
 body { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
