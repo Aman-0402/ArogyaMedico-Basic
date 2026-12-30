@@ -22,7 +22,7 @@ import { NavLinks, SiteMap } from "../shared/Nav";
 import { About, Contact, Delivery, Faq, Prescription, Refill, Rules, Services, Tips } from "../shared/pages";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
-import { Avatar, store, use3D, useNow, useRoute } from "../shared/ui";
+import { Avatar, Splash, store, use3D, useNow, useRoute } from "../shared/ui";
 
 const Strip3D = lazy(() => import("./Strip3D"));
 
@@ -46,6 +46,7 @@ export default function App() {
 
   return (
     <>
+      <Splash id="basic" name={SHOP.name} tag={SHOP.tagline} />
       <a className="skip" href="#main">Skip to the main part</a>
       <Ribbon id="basic" />
       <header className="head">
@@ -91,7 +92,7 @@ function Home({ status, open }: { status: string; open: boolean }) {
               <a className="btn primary" href="#/order"><MessageCircle size={20} aria-hidden />Order on WhatsApp</a>
               <a className="btn" href="#/medicines"><Search size={20} aria-hidden />Look at the medicines</a>
             </p>
-            <p className={`pill ${open ? "open" : ""}`}><span className="dot" aria-hidden />{status}</p>
+            <p className={`status ${open ? "open" : ""}`}>{status}</p>
           </div>
           <div className="hero-side">
           {threeD && <Suspense fallback={null}><Strip3D /></Suspense>}
