@@ -22,7 +22,7 @@ import { NavLinks, SiteMap } from "../shared/Nav";
 import { About, Contact, Delivery, Faq, Prescription, Refill, Rules, Services, Tips } from "../shared/pages";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
-import { Avatar, Splash, store, use3D, useNow, useRoute } from "../shared/ui";
+import { Photo, Splash, store, use3D, useNow, useRoute } from "../shared/ui";
 
 const Strip3D = lazy(() => import("./Strip3D"));
 
@@ -104,6 +104,12 @@ function Home({ status, open }: { status: string; open: boolean }) {
           </div>
         </div>
       </section>
+      <section className="wrap photo-band" aria-label="Photos of a chemist's shop (stock photos)">
+        <Photo name="counter" alt="A pharmacist at the counter in front of full medicine shelves" w={900} h={675} />
+        <Photo name="delivery" alt="A delivery rider on a scooter with an orange insulated bag" w={900} h={675} />
+        <Photo name="pills" alt="A hand holding a pill beside a glass of water" w={900} h={675} />
+      </section>
+
       <section className="wrap pad">
         <h2>Shop by kind</h2>
         <ul className="tiles">
@@ -232,7 +238,7 @@ function Footer({ now }: { now: Date }) {
         <SiteMap nav={NAV.basic} pages={SITEMAP.basic} />
         <p><b>{SHOP.name}</b>, {SHOP.address}</p>
         <p>Drug licence {licence.numbers.join(" and ")}. Pharmacist {pharmacist.name}, {pharmacist.council} no. {pharmacist.number}. Stock list updated {longDate(lastMonday(now))}.</p>
-        <p>This is a sample website. The shop, people, numbers and prices are made up. <a href={CHOOSER_URL}>See the other plans</a>. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
+        <p>This is a sample website. The shop, people, numbers and prices are made up, and the photos are stock images. <a href={CHOOSER_URL}>See the other plans</a>. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
       </div>
     </footer>
   );

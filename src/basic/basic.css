@@ -104,3 +104,7 @@ select, .form input, .form textarea { min-height: 3rem; border: 2px solid var(--
 .rules { display: grid; gap: 0.6rem; padding-left: 1.2rem; max-width: 70ch; }
 .foot { background: var(--ink); color: #d7e8e4; padding-block: 2rem; font-size: 0.95rem; } .foot a { color: #fff; } .foot p { margin: 0 0 0.5rem; max-width: 80ch; }
 @media (prefers-reduced-motion: reduce) { .tiles a { transition: none; } .tiles a:hover { translate: none; } }
+.photo-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.9rem, 2.4vw, 1.5rem); padding-block: 2.5rem 0.5rem; }
+.photo-band .ph { aspect-ratio: 4 / 3; border-radius: 12px; border-bottom: 8px solid var(--teal); }
+.photo-band .ph:nth-child(2) { border-bottom-color: var(--butter); } .photo-band .ph:nth-child(3) { border-bottom-color: var(--coral); }
+@media (max-width: 44rem) { .photo-band { grid-template-columns: 1fr; } .photo-band .ph { aspect-ratio: 16 / 10; } }
