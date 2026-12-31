@@ -19,13 +19,24 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, lastMonday, longDate, openStatus, orderMessage, rupees, searchStock, STOCK_LABEL, validPhone, whatsappUrl } from "../shared/logic.js";
 import { NavLinks, SiteMap } from "../shared/Nav";
-import { About, Contact, Delivery, Faq, Prescription, Refill, Rules, Services, Tips } from "../shared/pages";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
 import { ContactTiles, FootLicence, hideClass, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
+import { PageFlow, useWarm } from "../shared/pageflow";
 import { Photo, Splash, store, useNow, useRoute } from "../shared/ui";
 
 const Strip3D = lazy(() => import("./Strip3D"));
+// The pages after Home load in one chunk of their own, so the first visit carries only what Home needs.
+const loadLater = () => import("./later");
+const About = lazy(() => loadLater().then((m) => ({ default: m.About })));
+const Contact = lazy(() => loadLater().then((m) => ({ default: m.Contact })));
+const Delivery = lazy(() => loadLater().then((m) => ({ default: m.Delivery })));
+const Faq = lazy(() => loadLater().then((m) => ({ default: m.Faq })));
+const Prescription = lazy(() => loadLater().then((m) => ({ default: m.Prescription })));
+const Refill = lazy(() => loadLater().then((m) => ({ default: m.Refill })));
+const Rules = lazy(() => loadLater().then((m) => ({ default: m.Rules })));
+const Services = lazy(() => loadLater().then((m) => ({ default: m.Services })));
+const Tips = lazy(() => loadLater().then((m) => ({ default: m.Tips })));
 
 type Item = (typeof STOCK)[number];
 type Line = { id: number; qty: number };
@@ -36,6 +47,7 @@ const ICON: Record<string, typeof Pill> = { tablets: Pill, syrups: FlaskConical,
 export default function App() {
   const route = useRoute();
   const now = useNow();
+  useWarm(loadLater);
   const [cart, setCart] = useState<Line[]>(() => cartStore.get());
   const [menu, setMenu] = useState(false);
   const head = useHeaderHide(menu);
@@ -64,6 +76,7 @@ export default function App() {
         </div>
       </header>
       <main id="main">
+        <PageFlow k={route}>
         {route === "" && <Home status={status.text} open={status.open} />}
         {route === "medicines" && <Medicines add={add} cart={cart} />}
         {route === "order" && <Order cart={cart} change={change} clear={() => setCart([])} />}
@@ -78,6 +91,7 @@ export default function App() {
         {route === "contact" && <Contact />}
         {route === "plan" && <PlanGuide id="basic" accent="#0d6b62" />}
         {!SITEMAP.basic.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
+        </PageFlow>
       </main>
       <QuickBar count={count} orderHref="#/order" hide={menu} />
       <Footer now={now} status={status} />
