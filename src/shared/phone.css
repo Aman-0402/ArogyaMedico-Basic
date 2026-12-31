@@ -67,3 +67,6 @@ a.stretch:hover, a.stretch:active { translate: none; scale: none; transform: non
 .kit-branches { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .kit-branches li { display: grid; gap: 0.4rem; justify-items: start; padding-top: 0.7rem; border-top: 1px solid var(--line, #ddd); } .kit-branches span { color: var(--muted, #555); }
 .kit-lic-line { margin: 0.9rem 0 0; font-size: 0.95rem; color: var(--muted, #555); } .kit-lic .kit-lic-line a { color: var(--ink, #111); }
+
+/* Fact lists (label and value) stack on a phone, so a licence plate keeps its full width. */
+@media (max-width: 40rem) { dl.facts > div { grid-template-columns: 1fr; gap: 0.15rem; } }
