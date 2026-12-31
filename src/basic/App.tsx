@@ -22,7 +22,6 @@ import { NavLinks, SiteMap } from "../shared/Nav";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
 import { ContactTiles, FootLicence, hideClass, use3DEverywhere, useHeaderHide } from "../shared/phone";
-import { GuideBar } from "../shared/guidebar";
 import { TabBar } from "../shared/tabbar";
 import { PageFlow, useCurtain, useWarm } from "../shared/pageflow";
 import { Photo, Splash, store, useNow, useRoute } from "../shared/ui";
@@ -30,6 +29,9 @@ import { Photo, Splash, store, useNow, useRoute } from "../shared/ui";
 const Strip3D = lazy(() => import("./Strip3D"));
 // The pages after Home load in one chunk of their own, so the first visit carries only what Home needs.
 const loadLater = () => import("./later");
+// Only the plan page uses it, so it is its own small chunk, fetched after the first touch.
+const loadGuide = () => import("../shared/guidebar");
+const GuideBar = lazy(() => loadGuide().then((m) => ({ default: m.GuideBar })));
 const About = lazy(() => loadLater().then((m) => ({ default: m.About })));
 const Contact = lazy(() => loadLater().then((m) => ({ default: m.Contact })));
 const Delivery = lazy(() => loadLater().then((m) => ({ default: m.Delivery })));
@@ -50,6 +52,7 @@ export default function App() {
   const route = useRoute();
   const now = useNow();
   useWarm(loadLater);
+  useWarm(loadGuide);
   useCurtain(CHOOSER_URL);
   const [cart, setCart] = useState<Line[]>(() => cartStore.get());
   const head = useHeaderHide(false);
@@ -91,7 +94,7 @@ export default function App() {
         {!SITEMAP.basic.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
         </PageFlow>
       </main>
-      {route === "plan" ? <GuideBar id="basic" /> : (
+      {route === "plan" ? <Suspense fallback={null}><GuideBar id="basic" /></Suspense> : (
         <TabBar route={route} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "order", label: "Order", Icon: ShoppingBasket, badge: count }]} pages={SITEMAP.basic} nav={NAV.basic} status={status} />
       )}
       <Footer now={now} status={status} />
