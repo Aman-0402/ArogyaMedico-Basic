@@ -22,7 +22,8 @@ import { NavLinks, SiteMap } from "../shared/Nav";
 import { About, Contact, Delivery, Faq, Prescription, Refill, Rules, Services, Tips } from "../shared/pages";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
-import { Photo, Splash, store, use3D, useNow, useRoute } from "../shared/ui";
+import { ContactTiles, FootLicence, hideClass, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
+import { Photo, Splash, store, useNow, useRoute } from "../shared/ui";
 
 const Strip3D = lazy(() => import("./Strip3D"));
 
@@ -37,6 +38,8 @@ export default function App() {
   const now = useNow();
   const [cart, setCart] = useState<Line[]>(() => cartStore.get());
   const [menu, setMenu] = useState(false);
+  const head = useHeaderHide(menu);
+  useSheet(menu, () => setMenu(false));
   useEffect(() => cartStore.set(cart), [cart]);
   useEffect(() => { setMenu(false); scrollTo(0, 0); }, [route]);
   const count = cart.reduce((n, l) => n + l.qty, 0);
@@ -49,12 +52,14 @@ export default function App() {
       <Splash id="basic" name={SHOP.name} tag={SHOP.tagline} />
       <a className="skip" href="#main">Skip to the main part</a>
       <Ribbon id="basic" />
-      <header className="head">
+      <header className={`head${hideClass(head)}`} onFocusCapture={head.show}>
         <div className="wrap head-in">
           <a className="brand" href="#/"><span className="logo" aria-hidden><Pill size={20} /></span>{SHOP.name}</a>
           <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
           <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
             <NavLinks nav={NAV.basic} pages={SITEMAP.basic} route={route} badge={(id) => (id === "order" && count > 0 ? <span className="count">{count}</span> : null)} />
+            <ContactTiles className="kit-sheet-tiles" />
+            <p className={`kit-sheet-note status ${status.open ? "open" : ""}`}>{status.text}</p>
           </nav>
         </div>
       </header>
@@ -74,13 +79,14 @@ export default function App() {
         {route === "plan" && <PlanGuide id="basic" accent="#0d6b62" />}
         {!SITEMAP.basic.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
       </main>
-      <Footer now={now} />
+      <QuickBar count={count} orderHref="#/order" hide={menu} />
+      <Footer now={now} status={status} />
     </>
   );
 }
 
 function Home({ status, open }: { status: string; open: boolean }) {
-  const threeD = use3D();
+  const threeD = use3DEverywhere();
   return (
     <>
       <section className="hero">
@@ -97,9 +103,9 @@ function Home({ status, open }: { status: string; open: boolean }) {
           <div className="hero-side">
           {threeD && <Suspense fallback={null}><Strip3D /></Suspense>}
           <ul className="trust" aria-label="Why people trust us">
-            <li><BadgeCheck aria-hidden /><span><b>Registered pharmacist</b>{COMPLIANCE.pharmacist.name}, {COMPLIANCE.pharmacist.degree}</span></li>
-            <li><Pill aria-hidden /><span><b>Licensed shop</b>Licence {COMPLIANCE.licence.numbers[0]}</span></li>
-            <li><Truck aria-hidden /><span><b>Home delivery</b>Within {SHOP.delivery.km} km, free above {rupees(SHOP.delivery.freeAbove)}</span></li>
+            <li className="kit-card"><BadgeCheck aria-hidden /><span><a className="stretch" href="#/rules"><b>Registered pharmacist</b></a>{COMPLIANCE.pharmacist.name}, {COMPLIANCE.pharmacist.degree}</span></li>
+            <li className="kit-card"><Pill aria-hidden /><span><a className="stretch" href="#/rules"><b>Licensed shop</b></a>Licence {COMPLIANCE.licence.numbers[0]}</span></li>
+            <li className="kit-card"><Truck aria-hidden /><span><a className="stretch" href="#/delivery"><b>Home delivery</b></a>Within {SHOP.delivery.km} km, free above {rupees(SHOP.delivery.freeAbove)}</span></li>
           </ul>
           </div>
         </div>
@@ -230,14 +236,22 @@ function Order({ cart, change, clear }: { cart: Line[]; change: (id: number, d: 
   );
 }
 
-function Footer({ now }: { now: Date }) {
-  const { licence, pharmacist } = COMPLIANCE;
+function Footer({ now, status }: { now: Date; status: { open: boolean; text: string } }) {
+  const updated = longDate(lastMonday(now));
   return (
     <footer className="foot">
       <div className="wrap">
-        <SiteMap nav={NAV.basic} pages={SITEMAP.basic} />
-        <p><b>{SHOP.name}</b>, {SHOP.address}</p>
-        <p>Drug licence {licence.numbers.join(" and ")}. Pharmacist {pharmacist.name}, {pharmacist.council} no. {pharmacist.number}. Stock list updated {longDate(lastMonday(now))}.</p>
+        <ContactTiles className="kit-foot-tiles" />
+        <div className="foot-top">
+          <SiteMap nav={NAV.basic} pages={SITEMAP.basic} />
+          <div className="foot-visit">
+            <h2>Visit</h2>
+            <p><b>{SHOP.name}</b><br />{SHOP.address}</p>
+            <p className={`status ${status.open ? "open" : ""}`}>{status.text}</p>
+            <table className="foot-hours"><tbody>{groupHours(SHOP.hours).map((g: { label: string; text: string }) => <tr key={g.label}><th scope="row">{g.label}</th><td>{g.text}</td></tr>)}</tbody></table>
+          </div>
+        </div>
+        <FootLicence updated={updated} href="#/rules" />
         <p>This is a sample website. The shop, people, numbers and prices are made up, and the photos are stock images. <a href={CHOOSER_URL}>See the other plans</a>. Website by Aman Raj, <a href="https://aman-0402.github.io/freelancer/work/arogya-medico/start/">pick the features you want</a>.</p>
       </div>
     </footer>

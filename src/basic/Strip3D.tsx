@@ -17,6 +17,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { lightRenderer } from "../shared/phone";
 
 /** A blister strip of eight capsules that tilts toward the pointer. Drawn only on wide screens with a mouse and WebGL. */
 export default function Strip3D() {
@@ -24,8 +25,9 @@ export default function Strip3D() {
   useEffect(() => {
     const el = box.current!;
     let renderer: THREE.WebGLRenderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const light = lightRenderer();
+    try { renderer = new THREE.WebGLRenderer({ antialias: !light || devicePixelRatio < 2, alpha: true, powerPreference: light ? "low-power" : "high-performance" }); } catch { return; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, light ? 1.5 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.domElement.setAttribute("aria-hidden", "true");
     renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
