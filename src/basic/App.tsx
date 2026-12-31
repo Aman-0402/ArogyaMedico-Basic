@@ -22,6 +22,7 @@ import { NavLinks, SiteMap } from "../shared/Nav";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
 import { ContactTiles, FootLicence, hideClass, use3DEverywhere, useHeaderHide } from "../shared/phone";
+import { GuideBar } from "../shared/guidebar";
 import { TabBar } from "../shared/tabbar";
 import { PageFlow, useCurtain, useWarm } from "../shared/pageflow";
 import { Photo, Splash, store, useNow, useRoute } from "../shared/ui";
@@ -90,7 +91,9 @@ export default function App() {
         {!SITEMAP.basic.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
         </PageFlow>
       </main>
-      <TabBar route={route} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "order", label: "Order", Icon: ShoppingBasket, badge: count }]} pages={SITEMAP.basic} nav={NAV.basic} status={status} />
+      {route === "plan" ? <GuideBar id="basic" /> : (
+        <TabBar route={route} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "order", label: "Order", Icon: ShoppingBasket, badge: count }]} pages={SITEMAP.basic} nav={NAV.basic} status={status} />
+      )}
       <Footer now={now} status={status} />
     </>
   );
