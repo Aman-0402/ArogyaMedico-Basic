@@ -14,14 +14,15 @@
  * libraries and images used here keep their own licenses.
  */
 
-import { Baby, Bandage, Droplet, HeartPulse, Leaf, Menu, MessageCircle, Minus, Pill, Plus, Search, Sparkles, Thermometer, Truck, X, BadgeCheck, MapPin, Phone, FlaskConical } from "lucide-react";
+import { Baby, Bandage, Droplet, HeartPulse, House, Leaf, MessageCircle, Minus, Pill, Plus, Search, ShoppingBasket, Sparkles, Thermometer, Truck, BadgeCheck, MapPin, Phone, FlaskConical } from "lucide-react";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { CATEGORIES, CHOOSER_URL, COMPLIANCE, RULES, SHOP, STOCK } from "../shared/data.js";
 import { groupHours, lastMonday, longDate, openStatus, orderMessage, rupees, searchStock, STOCK_LABEL, validPhone, whatsappUrl } from "../shared/logic.js";
 import { NavLinks, SiteMap } from "../shared/Nav";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
-import { ContactTiles, FootLicence, hideClass, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
+import { ContactTiles, FootLicence, hideClass, use3DEverywhere, useHeaderHide } from "../shared/phone";
+import { TabBar } from "../shared/tabbar";
 import { PageFlow, useCurtain, useWarm } from "../shared/pageflow";
 import { Photo, Splash, store, useNow, useRoute } from "../shared/ui";
 
@@ -50,11 +51,9 @@ export default function App() {
   useWarm(loadLater);
   useCurtain(CHOOSER_URL);
   const [cart, setCart] = useState<Line[]>(() => cartStore.get());
-  const [menu, setMenu] = useState(false);
-  const head = useHeaderHide(menu);
-  useSheet(menu, () => setMenu(false));
+  const head = useHeaderHide(false);
   useEffect(() => cartStore.set(cart), [cart]);
-  useEffect(() => { setMenu(false); scrollTo(0, 0); }, [route]);
+  useEffect(() => { scrollTo(0, 0); }, [route]);
   const count = cart.reduce((n, l) => n + l.qty, 0);
   const add = (id: number) => setCart((c) => (c.some((l) => l.id === id) ? c.map((l) => (l.id === id ? { ...l, qty: l.qty + 1 } : l)) : [...c, { id, qty: 1 }]));
   const change = (id: number, d: number) => setCart((c) => c.flatMap((l) => (l.id !== id ? [l] : l.qty + d < 1 ? [] : [{ ...l, qty: l.qty + d }])));
@@ -68,11 +67,8 @@ export default function App() {
       <header className={`head${hideClass(head)}`} onFocusCapture={head.show}>
         <div className="wrap head-in">
           <a className="brand" href="#/"><span className="logo" aria-hidden><Pill size={20} /></span>{SHOP.name}</a>
-          <button type="button" className="menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu(!menu)}>{menu ? <X size={22} aria-label="Close menu" /> : <Menu size={22} aria-label="Open menu" />}</button>
-          <nav id="nav" className={menu ? "open" : ""} aria-label="Pages">
+          <nav id="nav" aria-label="Pages">
             <NavLinks nav={NAV.basic} pages={SITEMAP.basic} route={route} badge={(id) => (id === "order" && count > 0 ? <span className="count">{count}</span> : null)} />
-            <ContactTiles className="kit-sheet-tiles" />
-            <p className={`kit-sheet-note status ${status.open ? "open" : ""}`}>{status.text}</p>
           </nav>
         </div>
       </header>
@@ -94,7 +90,7 @@ export default function App() {
         {!SITEMAP.basic.some((p) => p.id === route) && route !== "plan" && <section className="wrap pad"><h1>Page not found</h1><p><a href="#/">Go to the home page</a></p></section>}
         </PageFlow>
       </main>
-      <QuickBar count={count} orderHref="#/order" hide={menu} />
+      <TabBar route={route} tabs={[{ to: "", label: "Home", Icon: House }, { to: "medicines", label: "Medicines", Icon: Pill }, { to: "order", label: "Order", Icon: ShoppingBasket, badge: count }]} pages={SITEMAP.basic} nav={NAV.basic} status={status} />
       <Footer now={now} status={status} />
     </>
   );
