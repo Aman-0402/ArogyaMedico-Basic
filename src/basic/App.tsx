@@ -22,7 +22,7 @@ import { NavLinks, SiteMap } from "../shared/Nav";
 import PlanGuide, { Ribbon } from "../shared/PlanGuide";
 import { NAV, SITEMAP } from "../shared/sitemap.js";
 import { ContactTiles, FootLicence, hideClass, QuickBar, use3DEverywhere, useHeaderHide, useSheet } from "../shared/phone";
-import { PageFlow, useWarm } from "../shared/pageflow";
+import { PageFlow, useCurtain, useWarm } from "../shared/pageflow";
 import { Photo, Splash, store, useNow, useRoute } from "../shared/ui";
 
 const Strip3D = lazy(() => import("./Strip3D"));
@@ -48,6 +48,7 @@ export default function App() {
   const route = useRoute();
   const now = useNow();
   useWarm(loadLater);
+  useCurtain(CHOOSER_URL);
   const [cart, setCart] = useState<Line[]>(() => cartStore.get());
   const [menu, setMenu] = useState(false);
   const head = useHeaderHide(menu);
